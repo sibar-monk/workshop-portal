@@ -1,0 +1,13 @@
+{% extends 'admin/index.html' %}
+{% block content %}
+{% if show_workshops or show_registrations %}
+<section class="module" aria-label="Operations summary" style="padding:1rem; margin-bottom:1.5rem; border:1px solid var(--hairline-color); border-radius:8px;">
+  <h2>Operations snapshot</h2>
+  {% if show_workshops %}<p><strong>{{ workshop_total }}</strong> workshops · <strong>{{ workshop_open }}</strong> accepting applications</p>
+  <p><a href="{% url 'admin:myapp_workshop_changelist' %}">View workshop schedules and availability</a></p>{% endif %}
+  {% if show_registrations %}<p>{% for label,count in registration_counts %}<strong>{{ count }}</strong> {{ label }}{% if not forloop.last %} · {% endif %}{% endfor %}</p>
+  <p><a href="{% url 'admin:myapp_registration_changelist' %}?status__exact=pending">Review pending applications</a></p>{% endif %}
+</section>
+{% endif %}
+{{ block.super }}
+{% endblock %}

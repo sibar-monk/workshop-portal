@@ -1,0 +1,16 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}Registration received | YourWorkshop{% endblock %}
+{% block content %}
+<section class="panel detail passport">
+    <div class="passport-brand"><img src="{% static 'myapp/yourworkshop-logo.png' %}" alt="" width="42" height="42"><div><strong>YourWorkshop</strong><div class="eyebrow">Registration Passport</div></div></div>
+    <h1>Registration received</h1>
+    <p>Your application has been submitted successfully.</p>
+    <dl><dt>Registration ID</dt><dd class="reference">{{ registration.registration_id }}</dd><dt>Workshop</dt><dd>{{ registration.workshop.title }}</dd><dt>Initial status</dt><dd><span class="badge pending">Pending</span></dd><dt>Scheduled date</dt><dd>{{ registration.workshop.scheduled_date|date:"d-M-Y" }}</dd><dt>Venue</dt><dd>{{ registration.workshop.venue }}</dd></dl>
+    {% include "myapp/schedule_note.html" with workshop=registration.workshop %}
+    <p class="notice">Save your registration ID. You will need it to check the current status of your application.</p>
+    <button class="print-button" type="button" data-print>Print registration summary</button>
+    <a class="button" href="{% url 'myapp:registration_status' %}">Check status</a>
+    <a class="secondary" href="{% url 'myapp:home' %}">All workshops</a>
+</section>
+{% endblock %}

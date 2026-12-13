@@ -1,0 +1,10 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Access forbidden | YourWorkshop{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+    <p class="error-code">403</p>
+    <h1>Access forbidden</h1>
+    <p>You do not have permission to perform this action. Contact an administrator if you need access.</p>
+    <a class="button" href="{% url 'myapp:home' %}">Explore available workshops</a>
+</section>
+{% endblock %}

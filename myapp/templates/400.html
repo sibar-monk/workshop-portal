@@ -1,0 +1,10 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Bad request | YourWorkshop{% endblock %}
+{% block content %}
+<section class="panel error-panel">
+    <p class="error-code">400</p>
+    <h1>Bad request</h1>
+    <p>We could not process your request. Please return to the workshop catalogue and try again.</p>
+    <a class="button" href="{% url 'myapp:home' %}">Explore available workshops</a>
+</section>
+{% endblock %}

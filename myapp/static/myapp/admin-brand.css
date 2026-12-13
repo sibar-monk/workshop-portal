@@ -1,0 +1,7 @@
+/* Keep Django admin controls and theme behavior; brand only the header. */
+#header { background: #123f3c; color: #f8f4e9; }
+#header a:link, #header a:visited { color: #f8f4e9; }
+#site-name .workshop-admin-brand { display: inline-flex; align-items: center; gap: 10px; line-height: 1.2; font-size: 20px; font-weight: 600; }
+.workshop-admin-brand img { border-radius: 8px; flex-shrink: 0; }
+.workshop-admin-brand small { display: block; font-size: 12px; color: #d7e9df; margin-top: 4px; }
+@media (max-width: 600px) { #site-name .workshop-admin-brand { font-size: 16px; } }

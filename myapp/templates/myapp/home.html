@@ -1,0 +1,52 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}Workshops | YourWorkshop{% endblock %}
+{% block content %}
+<section class="welcome-board" aria-labelledby="welcome-title">
+    <div class="welcome-copy">
+        <div class="eyebrow">Workshop Registration &amp; Management Portal</div>
+        <h1 id="welcome-title">Explore workshops</h1>
+        <p class="brand-tagline">Explore. Enroll. Excel.</p>
+        <p class="muted">Browse our workshops, register for an open session and check your application status.</p>
+    </div>
+    <img class="brand-art" src="{% static 'myapp/yourworkshop-brand.jpg' %}" alt="YourWorkshop pinboard logo" width="960" height="720">
+</section>
+<section class="pulse" aria-label="Workshop Pulse">
+    <h2>Workshop Pulse</h2><p class="muted">Availability across the full catalogue</p>
+    <div class="pulse-grid">
+        <div><strong>{{ pulse.total }}</strong><span>Total workshops</span></div>
+        <div><strong>{{ pulse.open }}</strong><span>Accepting applications</span></div>
+        <div><strong>{{ pulse.closed }}</strong><span>Registration closed</span></div>
+    </div>
+</section>
+<form method="get" action="{% url 'myapp:home' %}" class="search">
+    <label for="search">Search by workshop title or code</label>
+    <div class="search-row"><input id="search" name="q" type="search" value="{{ query }}" placeholder="e.g. Python or PY101"><button type="submit">Search</button><a href="{% url 'myapp:home' %}">All workshops</a></div>
+    <label for="availability">Registration availability</label>
+    <select id="availability" name="availability">
+        <option value="all" {% if availability == "all" %}selected{% endif %}>All workshops</option>
+        <option value="open" {% if availability == "open" %}selected{% endif %}>Open only</option>
+        <option value="closed" {% if availability == "closed" %}selected{% endif %}>Closed only</option>
+    </select>
+</form>
+{% if query %}<p>Search results for <strong>{{ query }}</strong></p>{% endif %}
+<div class="catalog">
+{% for workshop in page_obj %}
+    <article class="panel pinned-workshop">
+        <div class="meta"><span>{{ workshop.code }}</span><span class="badge {% if workshop.registration_open %}open{% else %}closed{% endif %}">{% if workshop.registration_open %}Open{% else %}Closed{% endif %}</span></div>
+        <h2><a href="{% url 'myapp:workshop_detail' workshop.pk %}">{{ workshop.title }}</a></h2>
+        <p>{{ workshop.description|truncatewords:22 }}</p>
+        <p class="muted">{{ workshop.scheduled_date|date:'d-M-Y' }} · {{ workshop.duration }} · {{ workshop.venue }}</p>
+        {% if workshop.previous_scheduled_date %}<p class="schedule-note">Rescheduled · see details</p>{% endif %}
+        <a href="{% url 'myapp:workshop_detail' workshop.pk %}">View details</a>
+    </article>
+{% empty %}
+    <div class="panel">{% if query or availability != "all" %}No workshops match your search.{% else %}No workshops are available in the catalog yet.{% endif %}</div>
+{% endfor %}
+</div>
+<div class="pagination">
+    {% if page_obj.has_previous %}<a href="?q={{ query|urlencode }}&amp;page={{ page_obj.previous_page_number }}{% if availability != "all" %}&amp;availability={{ availability }}{% endif %}">Previous</a>{% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a href="?q={{ query|urlencode }}&amp;page={{ page_obj.next_page_number }}{% if availability != "all" %}&amp;availability={{ availability }}{% endif %}">Next</a>{% endif %}
+</div>
+{% endblock %}

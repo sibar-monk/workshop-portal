@@ -1,0 +1,24 @@
+{% extends 'myapp/base.html' %}
+{% load static %}
+{% block title %}Check status | YourWorkshop{% endblock %}
+{% block content %}
+<h1>Check registration status</h1>
+<p class="muted">Enter your registration ID{% if email_required %} and the email used to register{% endif %} to see your latest status.</p>
+<div class="panel form-panel">
+<form method="post" action="{% url 'myapp:registration_status' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Check status</button>
+</form>
+</div>
+{% if registration %}
+<section class="panel detail passport" aria-label="Registration result">
+    <div class="passport-brand"><img src="{% static 'myapp/yourworkshop-logo.png' %}" alt="" width="42" height="42"><div><strong>YourWorkshop</strong><div class="eyebrow">Registration Passport</div></div></div>
+    <h2>Registration details</h2>
+    <dl><dt>Registration ID</dt><dd class="reference">{{ registration.registration_id }}</dd><dt>Workshop</dt><dd>{{ registration.workshop.title }}</dd><dt>Current status</dt><dd><span class="badge {{ registration.status }}">{{ registration.get_status_display }}</span></dd><dt>Submission date</dt><dd>{{ registration.submitted_at|date:'d-M-Y H:i' }} UTC</dd><dt>Scheduled date</dt><dd>{{ registration.workshop.scheduled_date|date:"d-M-Y" }}</dd><dt>Venue</dt><dd>{{ registration.workshop.venue }}</dd></dl>
+    {% include "myapp/journey.html" %}
+    {% include "myapp/schedule_note.html" with workshop=registration.workshop %}
+    <button class="print-button" type="button" data-print>Print registration summary</button>
+</section>
+{% endif %}
+{% endblock %}

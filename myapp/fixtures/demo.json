@@ -1,0 +1,135 @@
+[
+  {
+    "model": "myapp.workshop",
+    "pk": 1,
+    "fields": {
+      "code": "PY101",
+      "title": "Python Fundamentals",
+      "description": "Learn Python variables, conditions, loops, functions and basic problem solving.",
+      "duration": "4 weeks",
+      "venue": "Online",
+      "scheduled_date": "2027-01-05",
+      "registration_open": true
+    }
+  },
+  {
+    "model": "myapp.workshop",
+    "pk": 2,
+    "fields": {
+      "code": "PY102",
+      "title": "Python for Automation",
+      "description": "Practice automating routine tasks, organizing files and processing data with Python.",
+      "duration": "12 hours",
+      "venue": "Computer Lab A",
+      "scheduled_date": "2027-01-08",
+      "registration_open": true
+    }
+  },
+  {
+    "model": "myapp.workshop",
+    "pk": 3,
+    "fields": {
+      "code": "PY103",
+      "title": "Python Web Development",
+      "description": "Build a small web application using Python, Django views, models and templates.",
+      "duration": "3 weeks",
+      "venue": "Online",
+      "scheduled_date": "2027-01-11",
+      "registration_open": true
+    }
+  },
+  {
+    "model": "myapp.workshop",
+    "pk": 4,
+    "fields": {
+      "code": "PY104",
+      "title": "Python Data Handling",
+      "description": "Explore CSV, JSON and SQLite through practical Python exercises.",
+      "duration": "8 hours",
+      "venue": "Computer Lab B",
+      "scheduled_date": "2027-01-14",
+      "registration_open": true
+    }
+  },
+  {
+    "model": "myapp.workshop",
+    "pk": 5,
+    "fields": {
+      "code": "DB101",
+      "title": "SQL Essentials",
+      "description": "Learn how to create tables, query records and understand relational databases.",
+      "duration": "2 weeks",
+      "venue": "Online",
+      "scheduled_date": "2027-01-17",
+      "registration_open": true
+    }
+  },
+  {
+    "model": "myapp.workshop",
+    "pk": 6,
+    "fields": {
+      "code": "NW101",
+      "title": "Networking Basics",
+      "description": "Explore IP addressing, network devices and connectivity fundamentals.",
+      "duration": "6 hours",
+      "venue": "Computer Lab A",
+      "scheduled_date": "2027-01-20",
+      "registration_open": true
+    }
+  },
+  {
+    "model": "myapp.workshop",
+    "pk": 7,
+    "fields": {
+      "code": "SEC101",
+      "title": "Cybersecurity Foundations",
+      "description": "Understand safe computing practices, common security threats and basic defensive concepts.",
+      "duration": "1 week",
+      "venue": "Online",
+      "scheduled_date": "2027-01-23",
+      "registration_open": false
+    }
+  },
+  {
+    "model": "myapp.registration",
+    "pk": 1,
+    "fields": {
+      "registration_id": "REG-A7C9D2F1",
+      "full_name": "Demo Applicant One",
+      "email": "applicant1@example.com",
+      "phone": "0000000001",
+      "workshop": 1,
+      "message": "",
+      "status": "pending",
+      "submitted_at": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "model": "myapp.registration",
+    "pk": 2,
+    "fields": {
+      "registration_id": "REG-B8D0E3A2",
+      "full_name": "Demo Applicant Two",
+      "email": "applicant2@example.com",
+      "phone": "0000000002",
+      "workshop": 3,
+      "message": "",
+      "status": "confirmed",
+      "submitted_at": "2026-12-05T08:00:00Z"
+    }
+  },
+  {
+    "model": "myapp.registration",
+    "pk": 3,
+    "fields": {
+      "registration_id": "REG-C9E1F4B3",
+      "full_name": "Demo Applicant Three",
+      "email": "applicant3@example.com",
+      "phone": "0000000003",
+      "workshop": 7,
+      "message": "",
+      "status": "cancelled",
+      "submitted_at": "2026-12-05T08:00:00Z"
+    }
+  }
+]

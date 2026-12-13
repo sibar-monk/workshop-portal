@@ -1,0 +1,7 @@
+<div class="journey" aria-label="Application journey">
+  <span class="journey-step journey-submitted"><span aria-hidden="true">&#10003;</span> Submitted</span>
+  <span class="journey-arrow" aria-hidden="true">&#8594;</span>
+  <span class="journey-step {{ registration.status }}"><span aria-hidden="true">{% if registration.status == 'pending' %}&#9201;{% elif registration.status == 'confirmed' %}&#10003;{% else %}&#10005;{% endif %}</span> {{ registration.get_status_display }}</span>
+</div>
+{% if registration.status == 'pending' %}<p>Your application is awaiting confirmation.</p>{% elif registration.status == 'confirmed' %}<p>Your registration is confirmed.</p>{% else %}<p>Your registration is cancelled.</p>{% endif %}
+<p class="muted">Current status, not a history of changes.</p>

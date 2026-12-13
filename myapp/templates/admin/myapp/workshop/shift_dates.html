@@ -1,0 +1,14 @@
+{% extends 'admin/base_site.html' %}
+{% block content %}
+<p>Change each selected workshop by the same number of days. Existing registrations and statuses will be retained.</p>
+<ul>{% for workshop in workshops %}<li>{{ workshop.code }} — {{ workshop.title }} ({{ workshop.scheduled_date|date:'d M Y' }})</li>{% endfor %}</ul>
+<form method="post">
+  {% csrf_token %}
+  {% for workshop in workshops %}<input type="hidden" name="{{ action_checkbox_name }}" value="{{ workshop.pk }}">{% endfor %}
+  <input type="hidden" name="action" value="{{ action }}">
+  <input type="hidden" name="confirm_shift" value="1">
+  {{ form.as_p }}
+  <input type="submit" value="Confirm date change">
+  <a href="{% url 'admin:myapp_workshop_changelist' %}">Cancel</a>
+</form>
+{% endblock %}

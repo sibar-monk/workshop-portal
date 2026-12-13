@@ -1,0 +1,7 @@
+{% if workshop.previous_scheduled_date %}
+<div class="notice schedule-note">
+    <strong>Schedule update</strong>
+    <p>Previous date: <s>{{ workshop.previous_scheduled_date|date:'d-M-Y' }}</s><br>Current date: <strong>{{ workshop.scheduled_date|date:'d-M-Y' }}</strong></p>
+    <p>Rescheduling does not change existing registration statuses.</p>
+</div>
+{% endif %}

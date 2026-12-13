@@ -1,0 +1,14 @@
+{% extends 'myapp/base.html' %}
+{% block title %}{{ workshop.title }} | YourWorkshop{% endblock %}
+{% block content %}
+<a href="{% url 'myapp:home' %}">← All workshops</a>
+<article class="panel detail">
+    <p class="muted">{{ workshop.code }}</p>
+    <h1>{{ workshop.title }}</h1>
+    <span class="badge {% if workshop.registration_open %}open{% else %}closed{% endif %}">{% if workshop.registration_open %}Registration open{% else %}Registration closed{% endif %}</span>
+    <p>{{ workshop.description|linebreaksbr }}</p>
+    <dl><dt>Duration</dt><dd>{{ workshop.duration }}</dd><dt>Venue</dt><dd>{{ workshop.venue }}</dd><dt>Scheduled date</dt><dd>{{ workshop.scheduled_date|date:'d-M-Y' }}</dd></dl>
+    {% include "myapp/schedule_note.html" with workshop=workshop %}
+    {% if workshop.registration_open %}<a class="button" href="{% url 'myapp:register' %}?workshop={{ workshop.pk }}">Apply for this workshop</a>{% else %}<p class="notice">Registration for this workshop is closed.</p>{% endif %}
+</article>
+{% endblock %}

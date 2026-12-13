@@ -1,0 +1,14 @@
+{% extends 'myapp/base.html' %}
+{% block title %}Register | YourWorkshop{% endblock %}
+{% block content %}
+<h1>Workshop registration</h1>
+<p class="muted">Complete your details. All fields except the message are required.</p>
+{% if closed_selection %}<p class="notice" role="alert">Registration for this workshop is closed. Select an open workshop below.</p>{% endif %}
+<div class="panel form-panel">
+<form method="post" action="{% url 'myapp:register' %}" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Submit registration</button>
+</form>
+</div>
+{% endblock %}
